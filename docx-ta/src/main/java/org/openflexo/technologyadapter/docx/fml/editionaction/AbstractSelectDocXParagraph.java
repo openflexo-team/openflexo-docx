@@ -38,6 +38,7 @@
 
 package org.openflexo.technologyadapter.docx.fml.editionaction;
 
+import org.openflexo.foundation.fml.rt.error.FMLExecutionException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
@@ -81,7 +82,7 @@ public interface AbstractSelectDocXParagraph<AT> extends AbstractFetchRequest<Do
 		}
 
 		@Override
-		public List<DocXParagraph> performExecute(RunTimeEvaluationContext evaluationContext) {
+		public List<DocXParagraph> performExecute(RunTimeEvaluationContext evaluationContext) throws FMLExecutionException {
 
 			DocXDocument docxDocument = getReceiver(evaluationContext);
 
