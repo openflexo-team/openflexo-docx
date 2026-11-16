@@ -42,6 +42,8 @@ import java.util.logging.Logger;
 
 import org.openflexo.foundation.doc.fml.TableActorReference;
 import org.openflexo.foundation.fml.annotations.FML;
+import org.openflexo.foundation.fml.rt.error.FMLResolutionError;
+import org.openflexo.foundation.fml.rt.error.FMLNullReferenceError;
 import org.openflexo.foundation.fml.rt.error.FMLExecutionException;
 import org.openflexo.foundation.fml.rt.RunTimeEvaluationContext;
 import org.openflexo.pamela.annotations.ImplementationClass;
@@ -60,10 +62,19 @@ public interface ReinjectFromDocXTable extends DocXTableAction {
 
 		@Override
 		public DocXTable execute(RunTimeEvaluationContext evaluationContext) throws FMLExecutionException {
+			if (getInferedFlexoRole() == null) {
+				// Applied to something that is not a role of the instance: a mistake of the FML
+				throw new FMLResolutionError(getImplementedInterface().getSimpleName() + " must be applied to a role of the instance");
+			}
 
 			TableActorReference<DocXTable> actorReference = (TableActorReference<DocXTable>) evaluationContext.getFlexoConceptInstance()
 					.getActorReference(getInferedFlexoRole());
 
+			if (actorReference == null) {
+				// The role has no actor in this instance (not set, or lost) (CORE-F-11, decided with the user)
+				throw new FMLNullReferenceError("No table for the role " + getInferedFlexoRole().getName() + " in "
+						+ evaluationContext.getFlexoConceptInstance());
+			}
 			actorReference.reinjectDataFromDocument();
 
 			return actorReference.getModellingElement();

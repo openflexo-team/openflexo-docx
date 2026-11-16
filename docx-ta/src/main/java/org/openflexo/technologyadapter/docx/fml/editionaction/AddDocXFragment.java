@@ -25,8 +25,6 @@ import java.util.logging.Logger;
 
 import org.openflexo.connie.DataBinding;
 import org.openflexo.connie.DataBinding.BindingDefinitionType;
-import org.openflexo.connie.exception.NullReferenceException;
-import org.openflexo.connie.exception.TypeMismatchException;
 import org.openflexo.foundation.doc.FlexoDocElement;
 import org.openflexo.foundation.doc.FlexoDocFragment.FragmentConsistencyException;
 import org.openflexo.foundation.doc.FlexoDocTable;
@@ -37,6 +35,10 @@ import org.openflexo.foundation.fml.annotations.FMLAttribute.AttributeKind;
 import org.openflexo.foundation.fml.annotations.SeeAlso;
 import org.openflexo.foundation.fml.annotations.UsageExample;
 import org.openflexo.foundation.fml.editionaction.TechnologySpecificActionDefiningReceiver;
+import org.openflexo.foundation.fml.rt.error.FMLTechnologyError;
+import org.openflexo.foundation.fml.rt.error.FMLResolutionError;
+import org.openflexo.foundation.fml.rt.error.FMLNullReferenceError;
+import org.openflexo.foundation.fml.rt.error.FMLEvaluation;
 import org.openflexo.foundation.fml.rt.error.FMLExecutionException;
 import org.openflexo.foundation.fml.rt.RunTimeEvaluationContext;
 import org.openflexo.pamela.annotations.Getter;
@@ -157,25 +159,29 @@ public interface AddDocXFragment extends TechnologySpecificActionDefiningReceive
 			// System.out.println("execute AddDocXFragment(), location=" + getLocation());
 
 			FlexoDocElement<?, ?> location = null;
-			if (getLocation() != null && getLocation().isSet() && getLocation().isValid()) {
-				try {
-					location = getLocation().getBindingValue(evaluationContext);
-				} catch (TypeMismatchException e) {
-					e.printStackTrace();
-				} catch (NullReferenceException e) {
-					e.printStackTrace();
-				} catch (ReflectiveOperationException e) {
-					e.printStackTrace();
-				}
+			if (getLocation() != null && getLocation().isSet()) {
+				location = FMLEvaluation.evaluate(getLocation(), evaluationContext, this);
 				if (location == null) {
-					throw new FMLExecutionException("Could not retrieve location");
+					throw new FMLNullReferenceError("No location to insert the fragment at");
 				}
 			}
 
 			// System.err.println("*** location=" + location);
 
 			DocXDocument document = getReceiver(evaluationContext);
+			if (document == null) {
+				throw new FMLNullReferenceError("No document to insert the fragment in");
+			}
+			if (getFragment() == null) {
+				throw new FMLResolutionError("AddDocXFragment: no template fragment to insert");
+			}
 
+			if (location != null && getLocationSemantics() != LocationSemantics.EndOfDocument
+					&& !document.getElements().contains(location)) {
+				// indexOf gave -1: the fragment was inserted at the beginning of the document
+				throw new FMLTechnologyError("Cannot insert the fragment " + getLocationSemantics() + " " + location
+						+ ": it is not an element of the document (an element in a table, for instance)");
+			}
 			int insertIndex = -1;
 
 			switch (getLocationSemantics()) {
@@ -270,12 +276,12 @@ public interface AddDocXFragment extends TechnologySpecificActionDefiningReceive
 				try {
 					return document.getFragment(startElement, endElement);
 				} catch (FragmentConsistencyException e) {
-					throw new FMLExecutionException(e);
+					throw new FMLTechnologyError("Inconsistent fragment inserted in the document: " + e.getMessage(), e);
 				}
 			}
 
-			// Cannot add at index < 0 !
-			return null;
+			// No place was computed: the location semantics needs a location (none given)
+			throw new FMLTechnologyError("Cannot insert the fragment " + getLocationSemantics() + " " + location + ": no such place in the document");
 		}
 
 		private DocXElement getLastDeepChild(DocXElement e) {

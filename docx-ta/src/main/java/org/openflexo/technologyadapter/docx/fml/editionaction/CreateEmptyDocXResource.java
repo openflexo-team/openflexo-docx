@@ -46,6 +46,8 @@ import org.openflexo.foundation.FlexoException;
 import org.openflexo.foundation.fml.annotations.FML;
 import org.openflexo.foundation.fml.editionaction.AbstractCreateResource;
 import org.openflexo.foundation.fml.editionaction.EditionAction;
+import org.openflexo.foundation.fml.rt.error.FMLTechnologyError;
+import org.openflexo.foundation.fml.rt.error.FMLCancellation;
 import org.openflexo.foundation.fml.rt.error.FMLExecutionException;
 import org.openflexo.foundation.fml.rt.ReturnException;
 import org.openflexo.foundation.fml.rt.RunTimeEvaluationContext;
@@ -84,16 +86,14 @@ public interface CreateEmptyDocXResource extends AbstractCreateResource<DocXMode
 		@Override
 		public DocXDocument execute(RunTimeEvaluationContext evaluationContext) throws ReturnException, FMLExecutionException {
 
-			System.out.println("OK, on cree un fichier DocX. ");
 
 			String resourceName = getResourceName(evaluationContext);
 			String resourceURI = getResourceURI(evaluationContext);
 			FlexoResourceCenter<?> rc = getResourceCenter(evaluationContext);
+			if (!(rc instanceof FileSystemBasedResourceCenter)) {
+				throw new FMLTechnologyError("A DocX document can only be created in a resource center of the file system, not in " + rc);
+			}
 
-			System.out.println("name=" + resourceName);
-			System.out.println("uri=" + resourceURI);
-			System.out.println("relative path=" + getRelativePath());
-			System.out.println("rc=" + rc);
 
 			DocXTechnologyAdapter docxTA = getServiceManager().getTechnologyAdapterService()
 					.getTechnologyAdapter(DocXTechnologyAdapter.class);
@@ -101,26 +101,20 @@ public interface CreateEmptyDocXResource extends AbstractCreateResource<DocXMode
 			DocXDocumentResource newResource = docxTA.createNewDocXDocumentResource((FileSystemBasedResourceCenter) rc, getRelativePath(),
 					resourceName, true, /*getInferedModelSlot().getIdStrategy()*/IdentifierManagementStrategy.Bookmark);
 
-			System.out.println("New resource: " + newResource);
 
 			if (newResource != null) {
 				DocXDocument returned;
 				try {
 					returned = newResource.getResourceData();
-					System.out.println("Return " + returned);
 					return returned;
-				} catch (FileNotFoundException e) {
-					throw new FMLExecutionException(e);
 				} catch (ResourceLoadingCancelledException e) {
-					throw new FMLExecutionException(e);
-				} catch (FlexoException e) {
-					throw new FMLExecutionException(e);
+					throw new FMLCancellation("Loading of the new DocX document was cancelled", e);
+				} catch (FileNotFoundException | FlexoException e) {
+					throw new FMLTechnologyError("Cannot load the new DocX document " + resourceName + ": " + e.getMessage(), e);
 				}
 			}
 
-			logger.warning("Cannot create DocXDocumentResource !");
-
-			return null;
+			throw new FMLTechnologyError("Cannot create the DocX document " + resourceName);
 
 		}
 	}

@@ -127,6 +127,11 @@ import org.openflexo.technologyadapter.docx.rm.DocXDocumentRepository;
 import org.openflexo.technologyadapter.docx.rm.DocXDocumentResource;
 import org.openflexo.test.OrderedRunner;
 import org.openflexo.test.TestOrder;
+import org.openflexo.foundation.doc.FlexoDocElement;
+import java.util.List;
+import java.util.ArrayList;
+import org.openflexo.foundation.fml.rt.error.FMLTechnologyError;
+import org.openflexo.foundation.fml.rt.error.FMLExecutionFailure;
 import org.openflexo.toolbox.StringUtils;
 
 /**
@@ -2169,5 +2174,45 @@ public class TestLibrary extends AbstractTestDocX {
 		assertFalse(documentVMI.isModified());
 		assertFalse(generatedDocument.isModified());
 
+	}
+
+	/**
+	 * A select of a generated fragment that finds nothing generated from its template (the generated part was removed from the document)
+	 * is a typed technology error, no longer null after a warning (CORE-F-11 phase 6, DOCX-F-1)
+	 */
+	@Test
+	@TestOrder(18)
+	public void testSelectGeneratedFragmentRemovedFromDocument() throws Exception {
+		log("testSelectGeneratedFragmentRemovedFromDocument()");
+
+		// ActionScheme selectIntroduction() { introductionSection = DOCX::SelectGeneratedDocXFragment() in introductionSection; }
+		CreateFlexoBehaviour createActionScheme = CreateFlexoBehaviour.actionType.makeNewAction(documentVirtualModel, null, _editor);
+		createActionScheme.setFlexoBehaviourName("selectIntroduction");
+		createActionScheme.setFlexoBehaviourClass(ActionScheme.class);
+		createActionScheme.doAction();
+		ActionScheme selectIntroduction = (ActionScheme) createActionScheme.getNewFlexoBehaviour();
+		CreateEditionAction createSelect = CreateEditionAction.actionType.makeNewAction(selectIntroduction.getControlGraph(), null, _editor);
+		createSelect.setEditionActionClass(SelectGeneratedDocXFragment.class);
+		createSelect.setAssignation(new DataBinding<>("introductionSection"));
+		createSelect.doAction();
+		AssignationAction<?> assignation = (AssignationAction<?>) createSelect.getNewEditionAction();
+		((SelectGeneratedDocXFragment) assignation.getAssignableAction()).getReceiver().setUnparsedBinding("introductionSection");
+
+		// The elements generated for the introduction are removed from the generated document
+		DocXFragment generatedIntroduction = documentVMI.getFlexoActor("introductionSection");
+		assertNotNull(generatedIntroduction);
+		DocXDocument document = generatedIntroduction.getFlexoDocument();
+		List<FlexoDocElement<DocXDocument, DocXTechnologyAdapter>> toRemove = new ArrayList<>(generatedIntroduction.getElements());
+		assertFalse(toRemove.isEmpty());
+		for (FlexoDocElement<DocXDocument, DocXTechnologyAdapter> element : toRemove) {
+			document.removeFromElements(element);
+		}
+
+		ActionSchemeAction action = new ActionSchemeActionFactory(selectIntroduction, documentVMI).makeNewAction(documentVMI, null, _editor);
+		action.doAction();
+		assertTrue(action.hasActionExecutionFailed());
+		FMLExecutionFailure failure = FMLExecutionFailure.findFailure(action.getFailure());
+		assertNotNull("Not an FML failure: " + action.getFailure(), failure);
+		assertEquals(String.valueOf(failure), FMLTechnologyError.class, failure.getClass());
 	}
 }

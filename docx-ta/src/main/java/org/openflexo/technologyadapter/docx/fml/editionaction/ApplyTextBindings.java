@@ -42,6 +42,8 @@ import java.util.logging.Logger;
 
 import org.openflexo.foundation.doc.fml.FragmentActorReference;
 import org.openflexo.foundation.fml.annotations.FML;
+import org.openflexo.foundation.fml.rt.error.FMLResolutionError;
+import org.openflexo.foundation.fml.rt.error.FMLNullReferenceError;
 import org.openflexo.foundation.fml.rt.error.FMLExecutionException;
 import org.openflexo.foundation.fml.rt.RunTimeEvaluationContext;
 import org.openflexo.pamela.annotations.ImplementationClass;
@@ -60,6 +62,10 @@ public interface ApplyTextBindings extends DocXFragmentAction {
 
 		@Override
 		public DocXFragment execute(RunTimeEvaluationContext evaluationContext) throws FMLExecutionException {
+			if (getInferedFlexoRole() == null) {
+				// Applied to something that is not a role of the instance: a mistake of the FML
+				throw new FMLResolutionError(getImplementedInterface().getSimpleName() + " must be applied to a role of the instance");
+			}
 
 			getReceiver(evaluationContext);
 
@@ -72,9 +78,9 @@ public interface ApplyTextBindings extends DocXFragmentAction {
 				return actorReference.getModellingElement();
 			}
 			else {
-				logger.warning("INVESTIGATE: Found a null actorReference for Role :" + getInferedFlexoRole().getName() + " of Concept: "
-						+ evaluationContext.getFlexoConceptInstance().getFlexoConcept().getName() + "... WHY?");
-				return null;
+				// The role has no actor in this instance (not set, or lost) (CORE-F-11, decided with the user)
+				throw new FMLNullReferenceError("No fragment for the role " + getInferedFlexoRole().getName() + " in "
+						+ evaluationContext.getFlexoConceptInstance());
 			}
 
 		}

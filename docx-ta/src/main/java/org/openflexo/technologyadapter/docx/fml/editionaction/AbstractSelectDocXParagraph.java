@@ -38,6 +38,7 @@
 
 package org.openflexo.technologyadapter.docx.fml.editionaction;
 
+import org.openflexo.foundation.fml.rt.error.FMLNullReferenceError;
 import org.openflexo.foundation.fml.rt.error.FMLExecutionException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -85,6 +86,10 @@ public interface AbstractSelectDocXParagraph<AT> extends AbstractFetchRequest<Do
 		public List<DocXParagraph> performExecute(RunTimeEvaluationContext evaluationContext) throws FMLExecutionException {
 
 			DocXDocument docxDocument = getReceiver(evaluationContext);
+			if (docxDocument == null) {
+				// A null source (CORE-F-11)
+				throw new FMLNullReferenceError(getStringRepresentation() + ": no document to select from");
+			}
 
 			// System.out.println("getReceiver()=" + getReceiver());
 			// System.out.println("getReceiver() valid=" + getReceiver().isValid());

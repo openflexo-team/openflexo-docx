@@ -43,12 +43,14 @@ import java.util.logging.Logger;
 
 import org.openflexo.connie.DataBinding;
 import org.openflexo.connie.DataBinding.BindingDefinitionType;
-import org.openflexo.connie.exception.NullReferenceException;
-import org.openflexo.connie.exception.TypeMismatchException;
 import org.openflexo.foundation.doc.FlexoDocElement;
 import org.openflexo.foundation.fml.annotations.FML;
 import org.openflexo.foundation.fml.annotations.FMLAttribute;
 import org.openflexo.foundation.fml.editionaction.EditionAction;
+import org.openflexo.foundation.fml.rt.error.FMLResolutionError;
+import org.openflexo.foundation.fml.rt.error.FMLTechnologyError;
+import org.openflexo.foundation.fml.rt.error.FMLNullReferenceError;
+import org.openflexo.foundation.fml.rt.error.FMLEvaluation;
 import org.openflexo.foundation.fml.rt.error.FMLExecutionException;
 import org.openflexo.foundation.fml.rt.ModelSlotInstance;
 import org.openflexo.foundation.fml.rt.RunTimeEvaluationContext;
@@ -157,29 +159,28 @@ public interface SelectGeneratedDocXTable extends DocXTableAction {
 		public DocXTable execute(RunTimeEvaluationContext evaluationContext) throws FMLExecutionException {
 
 			// The idea is to access the underying role, asserting this role was assigned to this EditionAction
+			// Assigned to no role, or to a role without model slot: a mistake of the FML, not a missing generated part
+			if (getAssignedFlexoRole() == null || getAssignedFlexoRole().getModelSlot() == null) {
+				throw new FMLResolutionError(getImplementedInterface().getSimpleName() + " must be assigned to a role of a DocX model slot");
+			}
 			if (getAssignedFlexoRole() != null && getAssignedFlexoRole().getModelSlot() != null) {
 				DocXModelSlot modelSlot = (DocXModelSlot) getAssignedFlexoRole().getModelSlot();
 				// Try with the FlexoConceptInstance
-				DocXDocument document = evaluationContext.getFlexoConceptInstance().getModelSlotInstance(modelSlot)
-						.getAccessedResourceData();
+				ModelSlotInstance<?, ?> fciMsi = evaluationContext.getFlexoConceptInstance().getModelSlotInstance(modelSlot);
+				DocXDocument document = fciMsi != null ? (DocXDocument) fciMsi.getAccessedResourceData() : null;
 				if (document == null) {
 					// Try with the parent VirtualModelInstance
 					ModelSlotInstance<?, ?> msi = evaluationContext.getVirtualModelInstance().getModelSlotInstance(modelSlot);
-					document = (DocXDocument) msi.getAccessedResourceData();
+					document = msi != null ? (DocXDocument) msi.getAccessedResourceData() : null;
+				}
+				if (document == null) {
+					throw new FMLNullReferenceError("No document of the model slot " + modelSlot.getName() + " to select from");
 				}
 
 				List<? extends FlexoDocElement<DocXDocument, DocXTechnologyAdapter>> searchArea = document.getElements();
-				if (getDocumentFragment() != null && getDocumentFragment().isSet() && getDocumentFragment().isValid()) {
+				if (getDocumentFragment() != null && getDocumentFragment().isSet()) {
 					DocXFragment searchAreaFragment = null;
-					try {
-						searchAreaFragment = getDocumentFragment().getBindingValue(evaluationContext);
-					} catch (TypeMismatchException e1) {
-						e1.printStackTrace();
-					} catch (NullReferenceException e1) {
-						e1.printStackTrace();
-					} catch (ReflectiveOperationException e1) {
-						e1.printStackTrace();
-					}
+					searchAreaFragment = FMLEvaluation.evaluate(getDocumentFragment(), evaluationContext, this);
 					if (searchAreaFragment != null) {
 						// System.out.println("Restrict search to " + searchAreaFragment);
 						searchArea = searchAreaFragment.getElements();
@@ -194,9 +195,8 @@ public interface SelectGeneratedDocXTable extends DocXTableAction {
 				}
 			}
 
-			logger.warning("Could not find table matching template table " + getTableId() + ". Abort.");
-
-			return null;
+			// Nothing generated from the template in the document (CORE-F-11, decided with the user)
+			throw new FMLTechnologyError("Could not find table matching template table " + getTableId() + " in the generated document");
 		}
 
 	}

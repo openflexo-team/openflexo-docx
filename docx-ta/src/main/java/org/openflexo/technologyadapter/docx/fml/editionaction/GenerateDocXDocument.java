@@ -51,6 +51,12 @@ import org.openflexo.foundation.fml.annotations.FML;
 import org.openflexo.foundation.fml.controlgraph.FMLControlGraph;
 import org.openflexo.foundation.fml.editionaction.AbstractCreateResource;
 import org.openflexo.foundation.fml.editionaction.AssignationAction;
+import org.openflexo.foundation.resource.ResourceLoadingCancelledException;
+import org.openflexo.foundation.FlexoException;
+import java.io.IOException;
+import org.openflexo.foundation.fml.rt.error.FMLResolutionError;
+import org.openflexo.foundation.fml.rt.error.FMLTechnologyError;
+import org.openflexo.foundation.fml.rt.error.FMLCancellation;
 import org.openflexo.foundation.fml.rt.error.FMLExecutionException;
 import org.openflexo.foundation.fml.rt.RunTimeEvaluationContext;
 import org.openflexo.foundation.resource.FileSystemBasedResourceCenter;
@@ -135,7 +141,13 @@ public interface GenerateDocXDocument extends AbstractCreateResource<DocXModelSl
 
 			try {
 
+				if (getAssignedModelSlot() == null) {
+					throw new FMLResolutionError("GenerateDocXDocument must be assigned to a DocX model slot");
+				}
 				DocXDocumentResource templateResource = (DocXDocumentResource) getAssignedModelSlot().getTemplateResource();
+				if (templateResource == null) {
+					throw new FMLResolutionError("The DocX model slot " + getAssignedModelSlot().getName() + " declares no template document");
+				}
 				DocXDocument templateDocument = templateResource.getResourceData();
 
 				FlexoResource<DocXDocument> generatedResource = null;
@@ -143,6 +155,9 @@ public interface GenerateDocXDocument extends AbstractCreateResource<DocXModelSl
 				String resourceName = getResourceName(evaluationContext);
 				// Unused String resourceURI = getResourceURI(evaluationContext);
 				FlexoResourceCenter<?> rc = getResourceCenter(evaluationContext);
+				if (!(rc instanceof FileSystemBasedResourceCenter)) {
+					throw new FMLTechnologyError("A DocX document can only be created in a resource center of the file system, not in " + rc);
+				}
 
 				DocXTechnologyAdapter docxTA = getServiceManager().getTechnologyAdapterService()
 						.getTechnologyAdapter(DocXTechnologyAdapter.class);
@@ -222,9 +237,14 @@ public interface GenerateDocXDocument extends AbstractCreateResource<DocXModelSl
 
 			}
 
-			catch (Exception e) {
-				e.printStackTrace();
-				throw new FMLExecutionException(e);
+			catch (FMLExecutionException e) {
+				throw e;
+			}
+			catch (ResourceLoadingCancelledException e) {
+				throw new FMLCancellation("Loading of the template or of the generated document was cancelled", e);
+			}
+			catch (FlexoException | IOException e) {
+				throw new FMLTechnologyError("Cannot generate the DocX document: " + e.getMessage(), e);
 			}
 
 			return generatedDocument;

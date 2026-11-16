@@ -42,6 +42,9 @@ import java.util.logging.Logger;
 
 import org.openflexo.foundation.doc.fml.ImageActorReference;
 import org.openflexo.foundation.fml.annotations.FML;
+import org.openflexo.foundation.fml.rt.error.FMLResolutionError;
+import org.openflexo.foundation.fml.rt.error.FMLTechnologyError;
+import org.openflexo.foundation.fml.rt.error.FMLNullReferenceError;
 import org.openflexo.foundation.fml.rt.error.FMLExecutionException;
 import org.openflexo.foundation.fml.rt.RunTimeEvaluationContext;
 import org.openflexo.foundation.nature.ScreenshotService.CouldNotGenerateScreenshotException;
@@ -61,17 +64,24 @@ public interface GenerateDocXImage extends DocXImageAction {
 
 		@Override
 		public DocXDrawingRun execute(RunTimeEvaluationContext evaluationContext) throws FMLExecutionException {
+			if (getInferedFlexoRole() == null) {
+				// Applied to something that is not a role of the instance: a mistake of the FML
+				throw new FMLResolutionError(getImplementedInterface().getSimpleName() + " must be applied to a role of the instance");
+			}
 
 			ImageActorReference<DocXDrawingRun> actorReference = (ImageActorReference<DocXDrawingRun>) evaluationContext
 					.getFlexoConceptInstance().getActorReference(getInferedFlexoRole());
 
-			System.out.println("role=" + getInferedFlexoRole());
-			System.out.println("actorReference=" + actorReference);
 
+			if (actorReference == null) {
+				// The role has no actor in this instance (not set, or lost) (CORE-F-11, decided with the user)
+				throw new FMLNullReferenceError("No image for the role " + getInferedFlexoRole().getName() + " in "
+						+ evaluationContext.getFlexoConceptInstance());
+			}
 			try {
 				actorReference.generateImage();
 			} catch (CouldNotGenerateScreenshotException e) {
-				throw new FMLExecutionException(e);
+				throw new FMLTechnologyError("Cannot generate the image of the role " + getInferedFlexoRole().getName() + ": " + e.getMessage(), e);
 			}
 
 			return actorReference.getModellingElement();
