@@ -11,11 +11,11 @@ model LibraryVirtualModel {
 		String description;
 
 		create(String aTitle, String anAuthor, String anEdition, String aType, String aDescription) {
-			title = parameters.aTitle;
-			author = parameters.anAuthor;
-			edition = parameters.anEdition;
-			type = parameters.aType;
-			description = parameters.aDescription;
+			title = aTitle;
+			author = anAuthor;
+			edition = anEdition;
+			type = aType;
+			description = aDescription;
 		}
 	}
 }
