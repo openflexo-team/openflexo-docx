@@ -42,7 +42,7 @@ import java.io.FileNotFoundException;
 import java.lang.reflect.Type;
 import java.util.logging.Logger;
 
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.fml.annotations.FML;
 import org.openflexo.foundation.fml.editionaction.AbstractCreateResource;
 import org.openflexo.foundation.fml.editionaction.EditionAction;
@@ -109,7 +109,7 @@ public interface CreateEmptyDocXResource extends AbstractCreateResource<DocXMode
 					return returned;
 				} catch (ResourceLoadingCancelledException e) {
 					throw new FMLCancellation("Loading of the new DocX document was cancelled", e);
-				} catch (FileNotFoundException | FlexoException e) {
+				} catch (FileNotFoundException | OpenflexoRuntimeException e) {
 					throw new FMLTechnologyError("Cannot load the new DocX document " + resourceName + ": " + e.getMessage(), e);
 				}
 			}

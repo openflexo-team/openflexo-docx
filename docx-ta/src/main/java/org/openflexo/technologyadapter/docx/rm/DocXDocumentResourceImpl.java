@@ -30,7 +30,7 @@ import java.util.logging.Logger;
 
 import org.docx4j.openpackaging.exceptions.Docx4JException;
 import org.docx4j.openpackaging.packages.WordprocessingMLPackage;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.FlexoObject;
 import org.openflexo.foundation.doc.FlexoDocElement;
 import org.openflexo.foundation.doc.FlexoDocFragment.FragmentConsistencyException;
@@ -53,7 +53,7 @@ public abstract class DocXDocumentResourceImpl extends PamelaResourceImpl<DocXDo
 	protected DocXDocument performLoad() throws IOException, Exception {
 
 		if (getFlexoIOStreamDelegate() == null) {
-			throw new FlexoException("Cannot load DocX document with this IO/delegate: " + getIODelegate());
+			throw new OpenflexoRuntimeException("Cannot load DocX document with this IO/delegate: " + getIODelegate());
 		}
 
 		Progress.progress(getLocales().localizedForKey("loading") + " " + getIODelegate().getSerializationArtefact());
@@ -64,7 +64,7 @@ public abstract class DocXDocumentResourceImpl extends PamelaResourceImpl<DocXDo
 			return returned;
 		} catch (Docx4JException e) {
 			e.printStackTrace();
-			throw new FlexoException(e);
+			throw new OpenflexoRuntimeException(e);
 		}
 	}
 
@@ -163,7 +163,7 @@ public abstract class DocXDocumentResourceImpl extends PamelaResourceImpl<DocXDo
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
 			return null;
-		} catch (FlexoException e) {
+		} catch (OpenflexoRuntimeException e) {
 			e.printStackTrace();
 		}
 		return null;

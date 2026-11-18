@@ -52,7 +52,7 @@ import org.openflexo.foundation.fml.controlgraph.FMLControlGraph;
 import org.openflexo.foundation.fml.editionaction.AbstractCreateResource;
 import org.openflexo.foundation.fml.editionaction.AssignationAction;
 import org.openflexo.foundation.resource.ResourceLoadingCancelledException;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import java.io.IOException;
 import org.openflexo.foundation.fml.rt.error.FMLResolutionError;
 import org.openflexo.foundation.fml.rt.error.FMLTechnologyError;
@@ -243,7 +243,7 @@ public interface GenerateDocXDocument extends AbstractCreateResource<DocXModelSl
 			catch (ResourceLoadingCancelledException e) {
 				throw new FMLCancellation("Loading of the template or of the generated document was cancelled", e);
 			}
-			catch (FlexoException | IOException e) {
+			catch (OpenflexoRuntimeException | IOException e) {
 				throw new FMLTechnologyError("Cannot generate the DocX document: " + e.getMessage(), e);
 			}
 

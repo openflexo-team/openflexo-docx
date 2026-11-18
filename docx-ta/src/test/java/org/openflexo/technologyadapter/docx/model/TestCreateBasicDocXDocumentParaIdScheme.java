@@ -51,7 +51,7 @@ import java.util.logging.Logger;
 import org.junit.AfterClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.resource.DirectoryResourceCenter;
 import org.openflexo.foundation.resource.ResourceLoadingCancelledException;
 import org.openflexo.foundation.resource.SaveResourceException;
@@ -101,7 +101,7 @@ public class TestCreateBasicDocXDocumentParaIdScheme extends AbstractTestDocX {
 
 	@Test
 	@TestOrder(2)
-	public void testEmptyDocXCreation() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testEmptyDocXCreation() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 
 		log("testEmptyDocXCreation");
 

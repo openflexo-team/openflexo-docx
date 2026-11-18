@@ -48,7 +48,7 @@ import java.util.logging.Logger;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
 import org.junit.runner.RunWith;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.fml.FMLTechnologyAdapter;
 import org.openflexo.foundation.fml.VirtualModel;
 import org.openflexo.foundation.fml.VirtualModelLibrary;
@@ -128,7 +128,7 @@ public class TestDocXImageRoleInspector extends AbstractTestDocXInspector {
 	@Test
 	@TestOrder(3)
 	@Category(UITest.class)
-	public void loadConcepts() throws ResourceLoadingCancelledException, FlexoException, ModelDefinitionException, IOException {
+	public void loadConcepts() throws ResourceLoadingCancelledException, OpenflexoRuntimeException, ModelDefinitionException, IOException {
 
 		technologicalAdapter = serviceManager.getTechnologyAdapterService().getTechnologyAdapter(DocXTechnologyAdapter.class);
 

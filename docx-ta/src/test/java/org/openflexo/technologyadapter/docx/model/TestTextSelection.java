@@ -105,7 +105,7 @@ public class TestTextSelection extends AbstractTestDocX {
 					e.printStackTrace();
 				} catch (ResourceLoadingCancelledException e) {
 					e.printStackTrace();
-				} catch (FlexoException e) {
+				} catch (OpenflexoRuntimeException e) {
 					e.printStackTrace();
 				}
 				assertNotNull(docResource.getLoadedResourceData());

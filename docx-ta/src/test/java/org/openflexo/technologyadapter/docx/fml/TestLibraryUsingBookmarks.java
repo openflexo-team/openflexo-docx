@@ -56,7 +56,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.openflexo.connie.DataBinding;
 import org.openflexo.connie.type.PrimitiveType;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.FlexoProject;
 import org.openflexo.foundation.InvalidNameException;
 import org.openflexo.foundation.doc.FlexoDocFragment.FragmentConsistencyException;
@@ -262,13 +262,13 @@ public class TestLibraryUsingBookmarks extends AbstractTestDocX {
 	/**
 	 * Test docx template loading
 	 * 
-	 * @throws FlexoException
+	 * @throws OpenflexoRuntimeException
 	 * @throws ResourceLoadingCancelledException
 	 * @throws FileNotFoundException
 	 */
 	@Test
 	@TestOrder(2)
-	public void testLoadTemplate() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testLoadTemplate() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 
 		log("testLoadTemplate()");
 
@@ -291,11 +291,11 @@ public class TestLibraryUsingBookmarks extends AbstractTestDocX {
 	 * @return
 	 * @throws FileNotFoundException
 	 * @throws ResourceLoadingCancelledException
-	 * @throws FlexoException
+	 * @throws OpenflexoRuntimeException
 	 */
 	/*
 	 * private DocXDocumentResource getDocument(String documentName) throws
-	 * FileNotFoundException, ResourceLoadingCancelledException, FlexoException
+	 * FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException
 	 * {
 	 * 
 	 * 
@@ -1543,7 +1543,7 @@ public class TestLibraryUsingBookmarks extends AbstractTestDocX {
 	 */
 	@Test
 	@TestOrder(12)
-	public void testReloadProject() throws ResourceLoadingCancelledException, FlexoException, IOException {
+	public void testReloadProject() throws ResourceLoadingCancelledException, OpenflexoRuntimeException, IOException {
 
 		documentVirtualModel.getResource().save();
 

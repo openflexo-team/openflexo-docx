@@ -57,7 +57,7 @@ import org.junit.experimental.categories.Category;
 import org.junit.runner.RunWith;
 import org.openflexo.components.doc.editorkit.FlexoDocumentEditor;
 import org.openflexo.components.doc.editorkit.widget.FIBFlexoDocumentBrowser;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.doc.FlexoDocObject;
 import org.openflexo.foundation.resource.FlexoResource;
 import org.openflexo.foundation.resource.FlexoResourceCenter;
@@ -117,7 +117,7 @@ public class TestImageDocumentEditor extends AbstractTestDocX {
 	@Test
 	@TestOrder(2)
 	@Category(UITest.class)
-	public void testOpenImageDocumentEditor() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testOpenImageDocumentEditor() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 		docXDocument = getDocument("DocumentWithSomeImages.docx");
 		assertNotNull(docXDocument);
 		openFlexoDocumentEditor(docXDocument.getResource());
@@ -147,7 +147,7 @@ public class TestImageDocumentEditor extends AbstractTestDocX {
 	}
 
 	private static void openFlexoDocumentEditor(FlexoResource<DocXDocument> docResource)
-			throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+			throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 
 		DocXDocument doc = docResource.getResourceData();
 

@@ -56,7 +56,7 @@ import org.junit.experimental.categories.Category;
 import org.junit.runner.RunWith;
 import org.openflexo.components.doc.editorkit.FlexoDocumentEditor;
 import org.openflexo.components.doc.editorkit.widget.FIBFlexoDocumentBrowser;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.resource.FlexoResource;
 import org.openflexo.foundation.resource.FlexoResourceCenter;
 import org.openflexo.foundation.resource.ResourceLoadingCancelledException;
@@ -117,7 +117,7 @@ public class TestFlexoDocumentViewer extends AbstractTestDocX {
 	@Test
 	@TestOrder(2)
 	@Category(UITest.class)
-	public void testOpenSimpleDocumentEditor() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testOpenSimpleDocumentEditor() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 		simpleDocument = getDocument("SimpleDocument.docx");
 		assertNotNull(simpleDocument);
 		openFlexoDocumentEditor(simpleDocument.getResource());
@@ -126,7 +126,7 @@ public class TestFlexoDocumentViewer extends AbstractTestDocX {
 	@Test
 	@TestOrder(3)
 	@Category(UITest.class)
-	public void testOpenStructuredDocumentEditor() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testOpenStructuredDocumentEditor() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 		structuredDocument = getDocument("StructuredDocument.docx");
 		assertNotNull(structuredDocument);
 		openFlexoDocumentEditor(structuredDocument.getResource());
@@ -136,7 +136,7 @@ public class TestFlexoDocumentViewer extends AbstractTestDocX {
 	@TestOrder(4)
 	@Category(UITest.class)
 	public void testOpenStructuredDocumentWithNumberingEditor()
-			throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+			throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 		structuredDocument = getDocument("StructuredDocumentWithNumbering.docx");
 		assertNotNull(structuredDocument);
 		openFlexoDocumentEditor(structuredDocument.getResource());
@@ -145,7 +145,7 @@ public class TestFlexoDocumentViewer extends AbstractTestDocX {
 	@Test
 	@TestOrder(5)
 	@Category(UITest.class)
-	public void testOpenDocumentWithTableEditor() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testOpenDocumentWithTableEditor() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 		documentWithTable = getDocument("DocumentWithTable.docx");
 		assertNotNull(documentWithTable);
 		openFlexoDocumentEditor(documentWithTable.getResource());
@@ -154,7 +154,7 @@ public class TestFlexoDocumentViewer extends AbstractTestDocX {
 	@Test
 	@TestOrder(6)
 	@Category(UITest.class)
-	public void testOpenDocumentWithImageEditor() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testOpenDocumentWithImageEditor() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 		documentWithImage = getDocument("DocumentWithImage.docx");
 		assertNotNull(documentWithImage);
 		openFlexoDocumentEditor(documentWithImage.getResource());
@@ -163,7 +163,7 @@ public class TestFlexoDocumentViewer extends AbstractTestDocX {
 	@Test
 	@TestOrder(7)
 	@Category(UITest.class)
-	public void testOpenExampleReportEditor() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testOpenExampleReportEditor() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 		exampleReport = getDocument("ExampleReport.docx");
 		assertNotNull(exampleReport);
 		openFlexoDocumentEditor(exampleReport.getResource());
@@ -191,7 +191,7 @@ public class TestFlexoDocumentViewer extends AbstractTestDocX {
 	}
 
 	private static void openFlexoDocumentEditor(FlexoResource<DocXDocument> docResource)
-			throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+			throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 
 		DocXDocument doc = docResource.getResourceData();
 

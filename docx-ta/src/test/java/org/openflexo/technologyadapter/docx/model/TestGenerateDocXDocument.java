@@ -51,7 +51,7 @@ import org.docx4j.wml.P;
 import org.junit.AfterClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.resource.DirectoryResourceCenter;
 import org.openflexo.foundation.resource.FlexoResource;
 import org.openflexo.foundation.resource.ResourceLoadingCancelledException;
@@ -112,7 +112,7 @@ public class TestGenerateDocXDocument extends AbstractTestDocX {
 	 * catch (FileNotFoundException e) { 
 	 * e.printStackTrace(); } catch (ResourceLoadingCancelledException e) { 
 	 * e.printStackTrace(); } catch
-	 * (FlexoException e) { 
+	 * (OpenflexoRuntimeException e) { 
 	 * e.printStackTrace(); }
 	 * assertNotNull(docResource.getLoadedResourceData());
 	 * System.out.println("URI of document: " + docResource.getURI()); } } }
@@ -135,7 +135,7 @@ public class TestGenerateDocXDocument extends AbstractTestDocX {
 	@Test
 	@TestOrder(5)
 	public void testDocumentGenerating()
-			throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException, ModelDefinitionException {
+			throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException, ModelDefinitionException {
 
 		// Unused DocXDocumentResource templateResource = (DocXDocumentResource)
 		templateDocument.getResource();

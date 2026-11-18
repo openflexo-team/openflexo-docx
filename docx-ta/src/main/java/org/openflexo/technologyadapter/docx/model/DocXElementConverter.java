@@ -40,7 +40,7 @@ package org.openflexo.technologyadapter.docx.model;
 
 import java.io.FileNotFoundException;
 
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.doc.FlexoDocElement;
 import org.openflexo.foundation.fml.FMLModelFactory;
 import org.openflexo.foundation.resource.FlexoResource;
@@ -88,7 +88,7 @@ public class DocXElementConverter extends Converter<DocXElement> {
 					} catch (ResourceLoadingCancelledException e) {
 						e.printStackTrace();
 						return null;
-					} catch (FlexoException e) {
+					} catch (OpenflexoRuntimeException e) {
 						e.printStackTrace();
 						return null;
 					}

@@ -58,7 +58,7 @@ import org.junit.runner.RunWith;
 import org.openflexo.components.doc.editorkit.FlexoDocumentEditor;
 import org.openflexo.components.doc.editorkit.element.ParagraphElement;
 import org.openflexo.components.doc.editorkit.widget.FIBFlexoDocumentBrowser;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.doc.FlexoDocObject;
 import org.openflexo.foundation.resource.FlexoResource;
 import org.openflexo.foundation.resource.FlexoResourceCenter;
@@ -119,7 +119,7 @@ public class TestSimpleDocumentEditor extends AbstractTestDocX {
 	@Test
 	@TestOrder(2)
 	@Category(UITest.class)
-	public void testOpenSimpleDocumentEditor() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testOpenSimpleDocumentEditor() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 		docXDocument = getDocument("SimpleDocument.docx");
 		assertNotNull(docXDocument);
 		openFlexoDocumentEditor(docXDocument.getResource());
@@ -368,7 +368,7 @@ public class TestSimpleDocumentEditor extends AbstractTestDocX {
 	}
 
 	private static void openFlexoDocumentEditor(FlexoResource<DocXDocument> docResource)
-			throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+			throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 
 		DocXDocument doc = docResource.getResourceData();
 

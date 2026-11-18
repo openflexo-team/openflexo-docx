@@ -46,7 +46,7 @@ import java.io.FileNotFoundException;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
 import org.junit.runner.RunWith;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.fml.FlexoConcept;
 import org.openflexo.foundation.fml.VirtualModel;
 import org.openflexo.foundation.fml.VirtualModelLibrary;
@@ -98,7 +98,7 @@ public class TestDocXFragmentRoleInspector extends AbstractTestDocXInspector {
 	@Test
 	@TestOrder(3)
 	@Category(UITest.class)
-	public void loadConcepts() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void loadConcepts() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 
 		VirtualModelLibrary vpLib = serviceManager.getVirtualModelLibrary();
 		assertNotNull(vpLib);

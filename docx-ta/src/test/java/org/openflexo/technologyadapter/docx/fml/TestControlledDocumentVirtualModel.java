@@ -54,7 +54,7 @@ import org.junit.AfterClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.openflexo.connie.DataBinding;
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.FlexoProject;
 import org.openflexo.foundation.InvalidNameException;
 import org.openflexo.foundation.doc.FlexoDocFragment.FragmentConsistencyException;
@@ -191,13 +191,13 @@ public class TestControlledDocumentVirtualModel extends AbstractTestDocX {
 	/**
 	 * Test docx template loading
 	 * 
-	 * @throws FlexoException
+	 * @throws OpenflexoRuntimeException
 	 * @throws ResourceLoadingCancelledException
 	 * @throws FileNotFoundException
 	 */
 	@Test
 	@TestOrder(2)
-	public void testLoadTemplate() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testLoadTemplate() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 
 		log("testLoadTemplate()");
 
@@ -217,12 +217,12 @@ public class TestControlledDocumentVirtualModel extends AbstractTestDocX {
 	 * @return
 	 * @throws FileNotFoundException
 	 * @throws ResourceLoadingCancelledException
-	 * @throws FlexoException
+	 * @throws OpenflexoRuntimeException
 	 */
 	/*
 	 * @Override private DocXDocumentResource getDocument(String documentName)
 	 * throws FileNotFoundException, ResourceLoadingCancelledException,
-	 * FlexoException {
+	 * OpenflexoRuntimeException {
 	 * 
 	 * for (FlexoResource<?> r : resourceCenter.getAllResources()) {
 	 * System.out.println("Resource " + r + " uri=" + r.getURI()); }
@@ -487,13 +487,13 @@ public class TestControlledDocumentVirtualModel extends AbstractTestDocX {
 	/**
 	 * Try to generate the document in FMLRTVirtualModelInstance
 	 * 
-	 * @throws FlexoException
+	 * @throws OpenflexoRuntimeException
 	 * @throws ResourceLoadingCancelledException
 	 * @throws FileNotFoundException
 	 */
 	@Test
 	@TestOrder(9)
-	public void testGenerateDocument() throws FileNotFoundException, ResourceLoadingCancelledException, FlexoException {
+	public void testGenerateDocument() throws FileNotFoundException, ResourceLoadingCancelledException, OpenflexoRuntimeException {
 
 		log("testGenerateDocument()");
 
@@ -577,7 +577,7 @@ public class TestControlledDocumentVirtualModel extends AbstractTestDocX {
 	 */
 	@Test
 	@TestOrder(10)
-	public void testReloadProject() throws ResourceLoadingCancelledException, FlexoException, IOException {
+	public void testReloadProject() throws ResourceLoadingCancelledException, OpenflexoRuntimeException, IOException {
 
 		virtualModel.getCompilationUnit().getResource().save();
 

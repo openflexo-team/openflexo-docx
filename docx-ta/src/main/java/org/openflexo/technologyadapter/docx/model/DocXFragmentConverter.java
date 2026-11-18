@@ -40,7 +40,7 @@ package org.openflexo.technologyadapter.docx.model;
 
 import java.io.FileNotFoundException;
 
-import org.openflexo.foundation.FlexoException;
+import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.FlexoServiceManager;
 import org.openflexo.foundation.doc.FlexoDocElement;
 import org.openflexo.foundation.doc.FlexoDocFragment.FragmentConsistencyException;
@@ -108,7 +108,7 @@ public class DocXFragmentConverter extends Converter<DocXFragment> {
 				} catch (ResourceLoadingCancelledException e) {
 					e.printStackTrace();
 					return null;
-				} catch (FlexoException e) {
+				} catch (OpenflexoRuntimeException e) {
 					e.printStackTrace();
 					return null;
 				}
