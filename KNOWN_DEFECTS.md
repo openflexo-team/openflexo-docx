@@ -13,6 +13,8 @@ Status legend: `TODO` · `IN PROGRESS` · `BLOCKED` · `DONE` · `DEFERRED`.
 
 ### DOCX-D-1 — The 42 UI tests of `docx-ta-ui` have never run with a display  ·  `TODO`
 
+**GitHub:** [openflexo-team/openflexo-docx#1](https://github.com/openflexo-team/openflexo-docx/issues/1)
+
 **Symptom.** On Jenkins the 42 tests of the UI category of `docx-ta-ui` (for example `TestDocXFragmentRoleInspector`,
 `TestDocXImageRoleInspector`, `TestFlexoDocumentViewer`, `TestImageDocumentEditor`, `TestSimpleDocumentEditor`) all fail with
 `java.awt.HeadlessException`, in the daily job `openflexo-docx-2.99` as well as in the release job: the agent has no display. The daily
@@ -34,6 +36,8 @@ the release (tracked as `JENKINS-D-6` in the Jenkins backlog).
 
 ### DOCX-D-2 — The fragment of a `DocXFragmentRole` written in textual FML is not resolved  ·  `TODO`
 
+**GitHub:** [openflexo-team/openflexo-docx#2](https://github.com/openflexo-team/openflexo-docx/issues/2)
+
 **Symptom.** `TestDocXFragmentRoleInspector.loadConcepts` loads `FML/TestLibrary.fml` of docx-ta-test-rc, finds the concept
 `BookDescriptionSection` and its role `section`, but `role.getFragment()` is null: the role is declared
 `DocXFragmentRole(container=document, fragment=DOC_XFRAGMENT4, …)` with
@@ -48,6 +52,8 @@ test covered a fragment role read from textual FML. Before CORE-F-8 the test loa
 `./gradlew :openflexo-docx:docx-ta-ui:cleanUiTest :openflexo-docx:docx-ta-ui:uiTest --tests '*TestDocXFragmentRoleInspector'`.
 
 ### DOCX-D-3 — `TestLibrary2` fails intermittently: the template element of a text binding is null  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-docx#3](https://github.com/openflexo-team/openflexo-docx/issues/3)
 
 **Symptom.** In one run of the whole `docx-ta` suite, 5 tests of `TestLibrary2` failed (`testAddNewBook`,
 `testModifySomeDataAndUpdateDocument`, `testModifyDocumentAndReinjectData` 1 to 3): a `NullPointerException` at

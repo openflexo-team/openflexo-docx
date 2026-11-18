@@ -13,6 +13,8 @@ Status legend: `TODO` · `IN PROGRESS` · `BLOCKED` · `DONE` · `DEFERRED`.
 
 ### DOCX-F-1 — The DocX adapter raises typed FML errors instead of returning null after a warning or a printed stack  ·  `DONE`
 
+**GitHub:** [openflexo-team/openflexo-docx#4](https://github.com/openflexo-team/openflexo-docx/issues/4)
+
 **Problem.** Part of `CORE-F-11` phase 6 (`openflexo-core/BACKLOG.md`): the edition actions of the DocX adapter printed the stack of their
 evaluations and went on; a select of a generated part that found nothing, an action whose role had no actor reference, a resource that
 could not be created gave a warning and null (or a `NullPointerException`); the other failures were untyped `FMLExecutionException`s, one
