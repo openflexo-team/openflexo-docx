@@ -114,7 +114,7 @@ public interface GenerateDocXDocument extends AbstractCreateResource<DocXModelSl
 			}
 
 			if (concept instanceof VirtualModel) {
-				for (FlexoConcept child : ((VirtualModel) concept).getFlexoConcepts()) {
+				for (FlexoConcept child : ((VirtualModel) concept).getAllFlexoConcepts()) {
 					appendElementsToIgnore(child, elementsToIgnore);
 				}
 			}
