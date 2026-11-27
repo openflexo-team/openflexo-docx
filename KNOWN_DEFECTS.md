@@ -68,3 +68,17 @@ looks like the trigger.
 
 **To reproduce.** From the `openflexo-dev` composite, run the suite several times:
 `./gradlew --continue :openflexo-docx:docx-ta:cleanTest :openflexo-docx:docx-ta:test`, and read the `Results:` line.
+
+### DOCX-D-4 — DocXDocument does not redeclare getResource(), so doc.resource has no usable type in FML  ·  `TODO`
+
+**GitHub:** [openflexo-team/openflexo-docx#5](https://github.com/openflexo-team/openflexo-docx/issues/5)
+
+**Symptom.** In an FML-script, `rep = load -r [".../report.docx"]` then `new X(rep.resource)`, X having `create(required Resource<DocXDocument> r)`, fails at run time: `unresolved path element new X(rep.resource)`, and the log says `cannot find constructor null for type X with arguments [rep.resource]`. Binding the resource to a script variable first does not help. The same pattern works with JSON, whose `JSONDocument` declares `JSONResource getResource()`. A script variable bound to such a `new` then has no type, and the statements that use it are rejected.
+
+**What is verified.** By execution, 2026-11-26, in `openflexo-integration-tests/mom-challenge` (a VirtualModel mounting a `DocXModelSlot`).
+
+**Cause (hypothesis).** `DocXDocument` inherits `getResource()` from `ResourceData<D>` through `FlexoDocument<D, TA>`, so the static type of `rep.resource` is not seen as a `Resource<DocXDocument>`; only `DocXDocumentImpl` returns `DocXDocumentResource`.
+
+**Workaround.** Take the document itself: `create(required DocXDocument d) { connect report using d.resource; }` (`VerificationReport` of mom-challenge).
+
+**What to do.** Declare `DocXDocumentResource getResource();` on the `DocXDocument` interface, then check that `new X(rep.resource)` resolves.
