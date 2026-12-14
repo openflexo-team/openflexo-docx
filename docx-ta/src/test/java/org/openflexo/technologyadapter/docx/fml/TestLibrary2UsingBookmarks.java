@@ -1248,7 +1248,6 @@ public class TestLibrary2UsingBookmarks extends AbstractTestDocX {
 		CreateBasicVirtualModelInstance action = CreateBasicVirtualModelInstance.actionType
 				.makeNewAction(_project.getVirtualModelInstanceRepository().getRootFolder(), null, _editor);
 		action.setNewVirtualModelInstanceName("MyLibraryView");
-		action.setNewVirtualModelInstanceTitle("Test creation of a new view");
 		action.setVirtualModel(viewPoint);
 		action.doAction();
 		assertTrue(action.hasActionExecutionSucceeded());
@@ -1285,7 +1284,6 @@ public class TestLibrary2UsingBookmarks extends AbstractTestDocX {
 
 		CreateBasicVirtualModelInstance action = CreateBasicVirtualModelInstance.actionType.makeNewAction(newView, null, _editor);
 		action.setNewVirtualModelInstanceName("MyLibrary");
-		action.setNewVirtualModelInstanceTitle("Creation of my library");
 		action.setVirtualModel(libraryVirtualModel);
 
 		action.doAction();
@@ -1384,7 +1382,6 @@ public class TestLibrary2UsingBookmarks extends AbstractTestDocX {
 
 		CreateBasicVirtualModelInstance action = CreateBasicVirtualModelInstance.actionType.makeNewAction(newView, null, _editor);
 		action.setNewVirtualModelInstanceName("GeneratedDocumentVMI");
-		action.setNewVirtualModelInstanceTitle("Test creation of a new FMLRTVirtualModelInstance for document generation");
 		action.setVirtualModel(documentVirtualModel);
 
 		action.doAction();

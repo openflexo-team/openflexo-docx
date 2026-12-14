@@ -424,7 +424,6 @@ public class TestControlledDocumentVirtualModel extends AbstractTestDocX {
 		CreateBasicVirtualModelInstance action = CreateBasicVirtualModelInstance.actionType
 				.makeNewAction(_project.getVirtualModelInstanceRepository().getRootFolder(), null, _editor);
 		action.setNewVirtualModelInstanceName("MyView");
-		action.setNewVirtualModelInstanceTitle("Test creation of a new view");
 		action.setVirtualModel(viewPoint);
 		action.doAction();
 		assertTrue(action.hasActionExecutionSucceeded());
@@ -457,7 +456,6 @@ public class TestControlledDocumentVirtualModel extends AbstractTestDocX {
 
 		CreateBasicVirtualModelInstance action = CreateBasicVirtualModelInstance.actionType.makeNewAction(newView, null, _editor);
 		action.setNewVirtualModelInstanceName("MyVirtualModelInstance");
-		action.setNewVirtualModelInstanceTitle("Test creation of a new FMLRTVirtualModelInstance for document generation");
 		action.setVirtualModel(virtualModel);
 		action.doAction();
 
